@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mechinetask1/View/Home_Screen/home_Screen.dart';
 import 'package:mechinetask1/View/Login_Screen/login_Screen.dart';
+import 'package:mechinetask1/View/Register_Screen/register_Screen.dart';
 import 'package:mechinetask1/View/Splash_Screen/splash_Screen.dart';
 
 void main(){
@@ -13,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
+      home: RegisterScreen(),
     );
   }
 }

@@ -25,7 +25,8 @@ class HomeScreen extends StatelessWidget {
               Divider(),
               SizedBox(
                 height: (MediaQuery.of(context).size.height * 0.6),
-                child: HomeList()),
+                child: HomeList(),
+              ),
               RegisterButton(),
             ],
           ),
