@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class LoginEmail extends StatelessWidget {
   const LoginEmail({super.key});
 
   @override
   Widget build(BuildContext context) {
+    TestDecoration textStyle = TestDecoration();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("Email"),
+        Text("Email",style: textStyle.loginTextFormStyle,),
         SizedBox(height: 5,),
         Container(
           decoration: BoxDecoration(
