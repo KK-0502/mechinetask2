@@ -6,12 +6,8 @@ import 'package:mechinetask1/View/Register_Screen/Components/Botton_Field/Compon
 import 'package:mechinetask1/View/Register_Screen/Components/Botton_Field/Components/bottom_Amount.dart';
 
 class BottomField extends StatelessWidget {
-   BottomField({super.key});
-  final dateController = TextEditingController();
-  final amountController = TextEditingController();
-  final disController = TextEditingController();
-  final balanController = TextEditingController();
-  final advanceController = TextEditingController();
+  final TextEditingController dateController,amountController,disController,balanController,advanceController;
+   const BottomField({super.key, required this.dateController, required this.amountController, required this.disController, required this.balanController, required this.advanceController});
   @override
   Widget build(BuildContext context) {
     return Padding(

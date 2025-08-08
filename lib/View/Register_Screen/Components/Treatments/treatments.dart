@@ -3,11 +3,15 @@ import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Componen
 import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Components/treatment_Heading.dart';
 
 class Treatments extends StatelessWidget {
-  Treatments({super.key});
-  final treatmentController = TextEditingController();
-  final maleController = TextEditingController();
-  final femaleController = TextEditingController();
-
+  final TextEditingController treatmentController,
+      maleController,
+      femaleController;
+  const Treatments({
+    super.key,
+    required this.treatmentController,
+    required this.maleController,
+    required this.femaleController,
+  });
   @override
   Widget build(BuildContext context) {
     return Padding(
