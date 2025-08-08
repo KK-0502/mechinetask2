@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class TopName extends StatelessWidget {
-  const TopName({super.key});
+  final TextEditingController nameController;
+  const TopName({super.key, required this.nameController});
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class TopName extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.53),
           ),
           child: TextFormField(
+            controller: nameController,
             decoration: InputDecoration(
               hint: Text("Enter your full name"),
               border: OutlineInputBorder(borderSide: BorderSide.none),

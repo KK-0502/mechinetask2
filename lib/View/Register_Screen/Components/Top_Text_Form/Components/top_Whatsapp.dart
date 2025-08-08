@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class TopWhatsapp extends StatelessWidget {
-  const TopWhatsapp({super.key});
+  final TextEditingController whatsappController;
+  const TopWhatsapp({super.key, required this.whatsappController});
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class TopWhatsapp extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.53),
           ),
           child: TextFormField(
+            controller:whatsappController,
             decoration: InputDecoration(
               hint: Text("Enter your Whatsapp number"),
               border: OutlineInputBorder(borderSide: BorderSide.none),

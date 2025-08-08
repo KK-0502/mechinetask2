@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Components/add_Treatment_Button.dart';
 import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Components/treatment_Box.dart';
 import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Components/treatment_Heading.dart';
 
 class Treatments extends StatelessWidget {
-  const Treatments({super.key});
+  Treatments({super.key});
+  final treatmentController = TextEditingController();
+  final maleController = TextEditingController();
+  final femaleController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -13,12 +15,11 @@ class Treatments extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-         TreatmentHeading(),
-         TreatmentBox(),
-         SizedBox(height: 10,),
-         AddTreatmentButton(),
+          TreatmentHeading(),
+          TreatmentBox(treatmentController: treatmentController),
+          SizedBox(height: 10),
         ],
       ),
     );
-}
+  }
 }

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class TopLocation extends StatelessWidget {
-  const TopLocation({super.key});
+  final TextEditingController locationController;
+  const TopLocation({super.key, required this.locationController});
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class TopLocation extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.53),
           ),
           child: TextFormField(
+            controller: locationController,
             decoration: InputDecoration(
               hint: Text("Choose your location"),
               border: OutlineInputBorder(borderSide: BorderSide.none),

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class BottomAmount extends StatelessWidget {
-  const BottomAmount({super.key});
+  final TextEditingController amountController;
+  const BottomAmount({super.key, required this.amountController});
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class BottomAmount extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.53),
           ),
           child: TextFormField(
+            controller: amountController,
             decoration: InputDecoration(
               border: OutlineInputBorder(borderSide: BorderSide.none),
             ),

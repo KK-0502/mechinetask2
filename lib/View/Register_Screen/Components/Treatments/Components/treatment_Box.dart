@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Components/male_Female.dart';
-import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Components/type_treatment.dart';
+import 'male_female.dart';
+import 'type_treatment.dart';
 
 class TreatmentBox extends StatelessWidget {
-  const TreatmentBox({super.key});
+  final TextEditingController treatmentController;
+  const TreatmentBox({super.key, required this.treatmentController});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 350,
-      height: 84,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      width: double.infinity,
       decoration: BoxDecoration(
-        color: Color(0xFFF0F0F0),
+        color: const Color(0xFFF0F0F0),
         borderRadius: BorderRadius.circular(8.52),
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+        mainAxisSize: MainAxisSize.min,
+        children: const [
           TypeTreatment(),
-          MaleFemale(),
         ],
       ),
     );

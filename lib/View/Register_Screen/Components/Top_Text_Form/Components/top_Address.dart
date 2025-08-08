@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class TopAddress extends StatelessWidget {
-  const TopAddress({super.key});
+  final TextEditingController addressController;
+  const TopAddress({super.key, required this.addressController});
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class TopAddress extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.53),
           ),
           child: TextFormField(
+            controller: addressController,
             decoration: InputDecoration(
               hint: Text("Enter your full adrress"),
               border: OutlineInputBorder(borderSide: BorderSide.none),

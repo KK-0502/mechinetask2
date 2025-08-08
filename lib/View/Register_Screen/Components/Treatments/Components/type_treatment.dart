@@ -1,15 +1,102 @@
 import 'package:flutter/material.dart';
-import 'package:mechinetask1/Common/test_Decorations.dart';
+import 'package:mechinetask1/Model/treatment_Model.dart';
+import 'package:mechinetask1/View/Register_Screen/Components/Treatments/Components/maleAndFemale.dart';
+import 'package:mechinetask1/View_Model/Treatment_Provider/treatment_Provider.dart';
+import 'package:provider/provider.dart';
 
-class TypeTreatment extends StatelessWidget {
+class TypeTreatment extends StatefulWidget {
   const TypeTreatment({super.key});
 
   @override
+  State<TypeTreatment> createState() => _TypeTreatmentState();
+}
+
+class _TypeTreatmentState extends State<TypeTreatment> {
+  TreatmentModel? selectedTreatment;
+
+  final TextEditingController treatmentController = TextEditingController();
+  final TextEditingController maleController = TextEditingController();
+  final TextEditingController femaleController = TextEditingController();
+
+  @override
+  void dispose() {
+    treatmentController.dispose();
+    maleController.dispose();
+    femaleController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    TestDecoration textStyle = TestDecoration();
-    return Text("Couple Coumbo Pakcage",maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style:textStyle.typeTreatmentStyle,
-        );
+    final treatmentProvider = Provider.of<TreatmentProvider>(context);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            "Select Treatment",
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+
+          // Dropdown
+         // Dropdown
+treatmentProvider.isLoading
+    ? const Center(child: CircularProgressIndicator())
+    : Container( // ✅ Fixed: Removed Expanded
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: const Color.fromARGB(169, 231, 230, 230),
+          borderRadius: BorderRadius.circular(8.53),
+        ),
+        child: DropdownButtonFormField<TreatmentModel>(
+          value: selectedTreatment,
+          isExpanded: true,
+          hint: const Text("Select a treatment"),
+          icon: const Icon(
+            Icons.keyboard_arrow_down_outlined,
+            color: Color(0XFF006837),
+          ),
+          items: treatmentProvider.treatments
+              .map(
+                (treatment) => DropdownMenuItem(
+                  value: treatment,
+                  child: Text(
+                    treatment.name,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              )
+              .toList(),
+          onChanged: (value) {
+            setState(() {
+              selectedTreatment = value;
+            });
+            if (value != null) {
+              treatmentController.text = value.name;
+            }
+          },
+          decoration: const InputDecoration(
+            border: InputBorder.none,
+          ),
+        ),
+      ),
+          const SizedBox(height: 20),
+          // Male and female input
+          Maleandfemale(
+            maleController: maleController,
+            femaleController: femaleController,
+          ),
+        ],
+      ),
+    );
   }
 }

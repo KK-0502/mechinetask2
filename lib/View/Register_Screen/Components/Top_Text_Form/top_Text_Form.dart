@@ -6,23 +6,27 @@ import 'package:mechinetask1/View/Register_Screen/Components/Top_Text_Form/Compo
 import 'package:mechinetask1/View/Register_Screen/Components/Top_Text_Form/Components/top_Whatsapp.dart';
 
 class TopTextForm extends StatelessWidget {
-  const TopTextForm({super.key});
-
+   TopTextForm({super.key});
+  final nameController = TextEditingController();
+  final whatsappController = TextEditingController();
+  final addressController = TextEditingController();
+  final locationController = TextEditingController();
+  final branchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(20.0),
       child: Column(
         children: [
-          TopName(),
+          TopName(nameController: nameController,),
           SizedBox(height: 10,),
-          TopWhatsapp(),
+          TopWhatsapp(whatsappController: whatsappController,),
           SizedBox(height: 10,),
-          TopAddress(),
+          TopAddress(addressController: addressController,),
           SizedBox(height: 10,),
-          TopLocation(),
+          TopLocation(locationController: locationController,),
           SizedBox(height: 10,),
-          TopBranch(),
+          TopBranch(branchController: branchController,),
         ],
       ),
     );

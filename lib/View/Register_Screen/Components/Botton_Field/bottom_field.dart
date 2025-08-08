@@ -6,23 +6,27 @@ import 'package:mechinetask1/View/Register_Screen/Components/Botton_Field/Compon
 import 'package:mechinetask1/View/Register_Screen/Components/Botton_Field/Components/bottom_Amount.dart';
 
 class BottomField extends StatelessWidget {
-  const BottomField({super.key});
-
+   BottomField({super.key});
+  final dateController = TextEditingController();
+  final amountController = TextEditingController();
+  final disController = TextEditingController();
+  final balanController = TextEditingController();
+  final advanceController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(20.0),
       child: Column(
         children: [
-          BottomAmount(),
+          BottomAmount(amountController: amountController,),
           SizedBox(height: 10,),
-          BotDiscount(),
+          BotDiscount(disController: disController,),
           SizedBox(height: 10,),
-          BotAdvance(),
+          BotAdvance(advanceController: advanceController,),
           SizedBox(height: 10,),
-          BotBalance(),
+          BotBalance(balanController: balanController,),
           SizedBox(height: 10,),
-          BotTreatmentDate(),
+          BotTreatmentDate(controller:dateController ,),
         ],
       ),
     );

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class BotBalance extends StatelessWidget {
-  const BotBalance({super.key});
+  final TextEditingController balanController;
+  const BotBalance({super.key, required this.balanController});
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class BotBalance extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.53),
           ),
           child: TextFormField(
+            controller: balanController,
             decoration: InputDecoration(
               border: OutlineInputBorder(borderSide: BorderSide.none),
             ),
