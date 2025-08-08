@@ -5,9 +5,6 @@ import 'package:mechinetask1/View_Model/Patient_Provider/patient_Provider.dart';
 import 'package:mechinetask1/View_Model/Register_Provider/register_Provider.dart';
 import 'package:mechinetask1/View_Model/Treatment_Provider/treatment_Provider.dart';
 import 'package:provider/provider.dart';
-import 'package:mechinetask1/View/Home_Screen/home_Screen.dart';
-import 'package:mechinetask1/View/Login_Screen/login_Screen.dart';
-import 'package:mechinetask1/View/Register_Screen/register_Screen.dart';
 import 'package:mechinetask1/View/Splash_Screen/splash_Screen.dart';
 
 void main(){
@@ -28,7 +25,7 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+      home: SplashScreen(),
     ),
     );
   }
