@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class DateList extends StatelessWidget {
-  const DateList({super.key});
+  final String date;
+  final String name;
+  const DateList({super.key, required this.date, required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +17,7 @@ class DateList extends StatelessWidget {
             children: [
               Icon(Icons.calendar_today_outlined,color: Color(0xFFF24E1E),size: 15,),
               SizedBox(width: 5,),
-              Text("31/01/2024",style: textStyle.dateStyle,),
+              Text(date,style: textStyle.dateStyle,),
             ],
           ),
           SizedBox(width: 10,),
@@ -23,7 +25,7 @@ class DateList extends StatelessWidget {
             children: [
               Icon(Icons.people_outlined,color: Color(0xFFF24E1E),size: 15,),
               SizedBox(width: 5,),
-              Text("Jithesh",style: textStyle.dateStyle,),
+              Text(name,style: textStyle.dateStyle,),
             ],
           ),
         ],

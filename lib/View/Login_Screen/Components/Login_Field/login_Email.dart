@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mechinetask1/Common/test_Decorations.dart';
+import 'package:mechinetask1/View/Login_Screen/login_Screen.dart';
 
 class LoginEmail extends StatelessWidget {
   const LoginEmail({super.key});
@@ -18,6 +19,7 @@ class LoginEmail extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.53),
           ),
           child: TextFormField(
+            controller: userNameController,
             decoration: InputDecoration(
               border: OutlineInputBorder(borderSide: BorderSide.none),
             ),

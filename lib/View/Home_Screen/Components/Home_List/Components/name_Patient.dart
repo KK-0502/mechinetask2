@@ -3,7 +3,8 @@ import 'package:mechinetask1/Common/test_Decorations.dart';
 
 class NamePatient extends StatelessWidget {
   final int index;
-  const NamePatient({super.key, required this.index});
+  final String pName;
+  const NamePatient({super.key, required this.index, required this.pName});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +14,7 @@ class NamePatient extends StatelessWidget {
       child: Row(
         children: [
           Text("$index.",style: textStyle.patientStyle,),
-          Text("Vikram Singh",style: textStyle.patientStyle,),
+          Text(pName,style: textStyle.patientStyle,),
         ],
       ),
     );
